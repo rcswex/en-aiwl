@@ -1,0 +1,27 @@
+# Sources
+
+AIWL is the English counterpart of [ai-wenyan](https://github.com/rcswex/ai-wenyan), a skill for Collaborative Wenyan (协作文言). The rules and the files correspond one to one. The English commands are new. They follow the sense of the Chinese and not its letter.
+
+## The 80 basic commands
+
+《未来汉语：2050年中文推演》 (*Future Chinese: A Projection of the Language in 2050*), second edition, by Wenge CHEN (陈文戈). [Website](https://rcswex.github.io/chinese2050/), [PDF](https://rcswex.github.io/chinese2050/pdf/book.pdf). Page numbers are the printed ones. Add 8 for the page in the PDF.
+
+| In SKILL.md | In the book | Pages |
+| --- | --- | --- |
+| Section 2, reading commands | Chapter 4, on the rise of these commands. Chapter 16, on omission, order and punctuation. | 40 to 46, 271 to 272 |
+| Section 3, telling them apart | Chapter 4. The dictionary in Appendix A | 40 to 46, 345 to 383 |
+| Section 8, answering | Chapter 4. The dictionary in Appendix A | 40 to 45, 354 to 389 |
+| Section 9, the table | Appendix A, usage table for Collaborative Wenyan | 389 to 391 |
+
+The original sentence behind each rule, in Chinese, is given in the [sources of ai-wenyan](https://github.com/rcswex/ai-wenyan/blob/main/references/sources.md). The examples in the English table follow the Chinese ones, most of which come from the making of a book and a map in Appendix B.
+
+The rules on capitals in section 1 belong to AIWL alone. Chinese has no capital letters.
+
+## The 45 module commands
+
+- 《未来汉语＋》, second edition, Appendix X, by the same author, book pages 745 to 746, pages 779 to 780 of the PDF. [Website](https://rcswex.github.io/chinese2080/). It describes people and AI in 2080. What cannot be done today has been rewritten. Section 12 of SKILL.md sets the two side by side.
+- The author's decisions of December 2026: the three levels of approval, the kinds of base, BASICS ONLY, MERGE TRACK, the three verdicts of CHECK STACK, entering by itself, and the sense in which the modules use WRAP UP, AGREED and CLOSE TRACK.
+
+A few points were supplied by the editor to make things work, and are neither in the books nor decided one by one by the author: item numbers are never reassigned, the names of the six states, STACK IT is taken as a draft when in doubt, two versions found on MERGE TRACK are left pending, [BLUE], [RED] and [GREY] stand in where there is no colour, and the form of `stack.md`.
+
+Section 11, the house rules, was written for today's AI tools and is not in the books.
