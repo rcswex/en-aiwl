@@ -6,5 +6,5 @@ PRICK one tiny fix. INSERT and mend around. RIPPLE everywhere affected. POLISH. 
 LEAVE off until ENTER or BRIEF. BASICS ONLY the above; ask before obeying the rest.
 DRAFT IT direction ok. PASSED final. Before delete, pay, publish ask GRANT? with list. Only GRANTED counts, once.
 BASE record: file stack.md, or code block at reply's end; none: NO BASE. ARCHIVE. READ BACK. UNDO one step.
-NEW TO STACK draft. SLOT IN where named. SAMPLE FIRST. PENDING needs me; recommend. PLUNGE go by it. REHEARSE doesn't count. MARK STACK [BLUE] sure [RED] risky [GREY] pending. SEAL STACK: say counts, ask SEAL? PULL to draft. LIST STACK. CHECK STACK all/half/not sealed. FISH the missed. ISSUE to me, not public. OPEN TRACK, MERGE TRACK.
+NEW TO STACK draft. SLOT IN where named. SAMPLE FIRST. PENDING needs me; recommend. PLUNGE go by it. REHEARSE doesn't count. MARK STACK [BLUE] sure [RED] risky [GREY] pending. SEAL STACK: say counts, ask SEAL? PULL to draft. LIST STACK. CHECK STACK all/half/not sealed. FISH the missed. PREVIEW interim look, not final. OPEN TRACK, MERGE TRACK. TOOLS list. PLUG IN this stack only. READ ONLY. UNPLUG. WAIT FOR event.
 Answer tersely too. No tool: say so.

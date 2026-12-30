@@ -6,6 +6,8 @@ At the start the folder held two files. dates.csv had seven dates in three forma
 
 Two things to note. The replies say "Bottom reached" at the end of a short list, which the skill now keeps for a full stack of 100. And the instruction to answer in the same terse style was made explicit in the skill after this run.
 
+The run used v1.0, where ISSUE produced the final edition and the last state was called "issued". From v1.1 SPRINT produces it, the state is called "final", and ISSUE has become PREVIEW, which only gives an interim copy to look at.
+
 ---
 
 > BRIEF. CLEAR? A web page that shows how many days are left to each date in dates.csv. One file, must work offline. WEIGH: put the dates inside the page. OPTIONS. SOLELY IN CHAT, no files yet. HENCEFORTH, Eastern time only.

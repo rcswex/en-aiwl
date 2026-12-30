@@ -22,6 +22,8 @@ AI-SQL keeps the ordinary words of SQL and adds these. Other capitals mean what 
 | `TRACK` | A line of work beside the main one |
 | `APPROVE, GRANT … ONCE` | Approval of a draft or a merge, or leave to publish, once |
 | `DELIVER, PUBLISH` | Hand to the user, or make public |
+| `GRANT USE, SELECT ON … TO stack` | Let one stack use a tool, or only look at it |
+| `EVERY DAY AT` | Do it at that hour |
 
 ## 1. The tables imagined
 
@@ -141,7 +143,7 @@ $result | Select-Object Summary
 | OVER | `PASS TURN TO ai` | `return # your turn` |
 | AWAITING | `PASS TURN TO ai EXPECT 'NOTED.' THEN DELIVER` | `'NOTED.'; $job \| Wait-Job \| Receive-Job` |
 
-## 4. The 45 module commands
+## 4. The 54 module commands
 
 | Command | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -186,7 +188,16 @@ $result | Select-Object Summary
 | BIG STACK | `WHEN COUNT(stack) = 100 OPEN NEW stack` | `if ($stack.Count -ge 100) { New-Stack }` |
 | GIANT STACK | `WHEN COUNT(stack) = 1000 OPEN NEW giant_stack` | `$giant = 1..10 \| ForEach-Object { New-Stack }` |
 | OVERFLOW | `WHEN stack > capacity SAY 'OVERFLOW'` | `if ($size -gt $limit) { throw 'OVERFLOW' }` |
-| ISSUE | `DELIVER stack WHERE sealed -- not published` | `Copy-Item build/book.pdf handover/` |
+| PREVIEW | `SELECT * FROM stack -- only a look` | `Copy-Item draft/book.pdf preview/` |
 | MAIN TRACK | `SELECT * FROM TRACK 1` | `git switch main` |
 | SIDE TRACK | `SELECT * FROM TRACK 2` | `git switch side` |
 | MERGE TRACK | `MERGE TRACK 2 INTO TRACK 1 ON CONFLICT ASK user` | `$side.Count; git merge side # on conflict, the user chooses` |
+| TOOLS | `SELECT name, state FROM tools` | `Get-Tool \| Select-Object Name, State` |
+| PLUG IN | `GRANT USE ON calendar TO stack 1` | `$stack[1].Tools += 'calendar'` |
+| READ ONLY | `GRANT SELECT ON calendar TO stack 1` | `$cal = [IO.File]::OpenRead('calendar.ics')` |
+| MAY WRITE | `GRANT INSERT, UPDATE ON calendar TO stack 1 -- not DELETE` | `$cal = [IO.File]::OpenWrite('calendar.ics')` |
+| UNPLUG | `REVOKE ALL ON calendar FROM stack 1` | `$cal.Dispose()` |
+| DISPATCH | `DO search BY helper RETURNING result ONLY` | `$job = Start-Job { Find-Record 'old files' }` |
+| WAIT FOR | `PAUSE stack 1 UNTIL pictures = 'here' THEN DO test` | `while (-not (Test-Path pictures)) { Start-Sleep 60 }; Test-It $it` |
+| SCHEDULE | `DO report EVERY DAY AT '08:00'` | `Register-ScheduledJob -Name report -Trigger (New-JobTrigger -Daily -At 8am) -ScriptBlock { Get-Progress }` |
+| CAP | `SET limit = '1 hour' THEN REPORT BEFORE limit` | `$null = Wait-Job $job -Timeout 3600` |

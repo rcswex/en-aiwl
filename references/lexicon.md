@@ -143,7 +143,7 @@ These 47 terms belong to the same field in the dictionary. They are used in talk
 | 原问 | yuánwèn | the original question | What one really wanted to know before the follow-ups changed it. | 380 |
 | 走通 | zǒutōng | walk it through | Try a procedure from end to end and prove that it works. | 383 |
 
-## 3. The 45 module commands
+## 3. The 54 module commands
 
 | Command | Chinese |
 | --- | --- |
@@ -181,6 +181,15 @@ These 47 terms belong to the same field in the dictionary. They are used in talk
 | FISH | 捞 |
 | BIG STACK, GIANT STACK | 大栈、巨栈 |
 | OVERFLOW | 爆栈 |
-| ISSUE | 释出 |
+| PREVIEW | 释出 |
 | MAIN TRACK, SIDE TRACK | 主路、支路 |
 | MERGE TRACK | 并路 |
+| TOOLS | 列器 |
+| PLUG IN | 接 |
+| READ ONLY | 只读 |
+| MAY WRITE | 可写 |
+| UNPLUG | 断器 |
+| DISPATCH | 遣 |
+| WAIT FOR | 候 |
+| SCHEDULE | 定时 |
+| CAP | 限额 |

@@ -21,4 +21,4 @@ Updated: 2027-01-05 21:40 (Eastern)   5 items
 - 2: "PRINT view, NEW TO STACK. Mum wants it on the fridge."
 ```
 
-There are six states: draft, sample, pending, ready, sealed, issued. There are three marks: blue, red, grey. Once inked in, the mark is left empty. Copy the user's words as they were said.
+There are six states: draft, sample, pending, ready, sealed, final. PREVIEW only gives a look and changes no state. There are three marks: blue, red, grey. Once inked in, the mark is left empty. Copy the user's words as they were said.
