@@ -15,7 +15,7 @@ There are two kinds of command, and both are on by default.
 
 To use the 80 alone, say **BASICS ONLY**. If you then use a module command, the AI first asks whether you want to leave BASICS ONLY.
 
-[User's manual (PDF)](manual/AIWL_Users_Manual.pdf)　·　[The Chinese original, ai-wenyan](https://github.com/rcswex/ai-wenyan)　·　[The book](https://rcswex.github.io/chinese2050/)
+**[Download v1.0](https://github.com/rcswex/en-aiwl/releases/tag/v1.0)**　·　[User's manual (PDF)](manual/AIWL_Users_Manual.pdf)　·　[The Chinese original, ai-wenyan](https://github.com/rcswex/ai-wenyan)　·　[The book](https://rcswex.github.io/chinese2050/)
 
 **Working in AIWL.** The AI answers in the same terse style. For you it is a working convention, not a requirement, and "yes, fine" will do. The skill comes with use: work this way for a while and it becomes a habit. In practice, work flows best when both sides use AIWL throughout. Anything in quotation marks may, by default, be in any style.
 
@@ -200,8 +200,8 @@ There is one master text, [SKILL.md](SKILL.md). Claude, ChatGPT and Gemini read 
 | Where | How |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/en-aiwl ~/.claude/skills/en-aiwl` |
-| Claude on the web or desktop | Zip the whole folder, keeping the folder name `en-aiwl`, and upload it on the skills page |
-| ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer |
+| Claude on the web or desktop | Download [en-aiwl-v1.0.zip](https://github.com/rcswex/en-aiwl/releases/download/v1.0/en-aiwl-v1.0.zip) and upload it on the skills page, without unpacking it |
+| ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer, and pick the same zip |
 | ChatGPT Plus, Pro | Paste [compact.md](prompts/compact.md) into custom instructions (limit 5,000 characters) |
 | ChatGPT Free, Go | Paste [mini.md](prompts/mini.md) into custom instructions (limit 1,500 characters) |
 | Codex | Clone into `~/.agents/skills/en-aiwl` |
@@ -298,8 +298,8 @@ AIWL is the English version of [ai-wenyan](https://github.com/rcswex/ai-wenyan).
 | Where | How |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude on the web or desktop | Zip the whole folder, keeping the folder name `ai-wenyan`, and upload it on the skills page |
-| ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer |
+| Claude on the web or desktop | Download [ai-wenyan-v1.0.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.0/ai-wenyan-v1.0.zip) and upload it on the skills page, without unpacking it |
+| ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer, and pick the same zip |
 | ChatGPT Plus, Pro | Paste [compact.md](https://github.com/rcswex/ai-wenyan/blob/main/prompts/compact.md) into custom instructions (limit 5,000 characters) |
 | ChatGPT Free, Go | Paste [mini.md](https://github.com/rcswex/ai-wenyan/blob/main/prompts/mini.md) into custom instructions (limit 1,500 characters) |
 | Codex | Clone into `~/.agents/skills/ai-wenyan` |

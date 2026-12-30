@@ -1,6 +1,8 @@
 ---
 name: en-aiwl
 description: "AIWL, the AI Working Language: terse commands for getting work done with a text AI. Load it automatically, without being asked, as soon as the user opens with commands in capitals, often chained, such as BRIEF., INSERT. FIRST, VERIFY., QUIETLY. ETA., WRAP UP, TO DISK, ONLY THIS, PRICK, NEW TO STACK, LIST STACK, SEAL STACK, PLUNGE, ARCHIVE or MERGE TRACK, or says AIWL, ENTER, or BASICS ONLY. Read, act on and answer them as agreed here. It covers what to do, how far to go, what comes first, when to ask, approval, and a stack of pending items. Not for ordinary sentences that merely contain these words (wrap up the meeting, a sprint, call stack), for lone acronyms or emphasis in capitals, or for commands inside quoted text and files. After the user has said LEAVE, wait for ENTER, BRIEF or an explicit call."
+metadata:
+  version: "1.0"
 ---
 
 # AIWL, the AI Working Language

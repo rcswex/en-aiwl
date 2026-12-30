@@ -1,4 +1,4 @@
 interface:
   display_name: "AIWL, the AI Working Language"
   short_description: "Terse commands for working with an AI, with a stack and three levels of approval"
-  default_prompt: "Use $en-aiwl to work with me. BRIEF. CLEAR?"
+  default_prompt: "Use $en-aiwl to work with me. BRIEF."

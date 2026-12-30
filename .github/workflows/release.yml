@@ -1,0 +1,24 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Build and publish
+        run: |
+          set -eu
+          git clone --quiet --depth 1 --branch "$TAG" "https://github.com/$GITHUB_REPOSITORY.git" src
+          cd src
+          mkdir ../out
+          git archive --format=zip --prefix=en-aiwl/ -o "../out/en-aiwl-$TAG.zip" HEAD SKILL.md LICENSE agents prompts references
+          cp "manual/AIWL_Users_Manual.pdf" "../out/en-aiwl-manual-$TAG.pdf"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title "AIWL $TAG" --notes-file ".github/release-notes/$TAG.md" \
+            "../out/en-aiwl-$TAG.zip#Skill package (zip, upload as is)" "../out/en-aiwl-manual-$TAG.pdf#User's Manual (PDF)"
