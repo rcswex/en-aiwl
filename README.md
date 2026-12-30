@@ -11,11 +11,11 @@ In ordinary words: "Change 'ago' to 'gone by' on the page. Touch that one spot a
 There are two kinds of command, and both are on by default.
 
 - **The 80 basic commands** govern a single instruction: how far to go, what comes first, whether to ask.
-- **The 54 module commands** govern a whole pile of work. Seven modules cover entering and leaving, approval, the base, the archive, the stack, tracks, and tools. They keep account of what has been approved, what is waiting on a word from you, and what has slipped through.
+- **The 55 module commands** govern a whole pile of work. Seven modules cover entering and leaving, approval, the base, the archive, the stack, tracks, and tools. They keep account of what has been approved, what is waiting on a word from you, and what has slipped through.
 
 To use the 80 alone, say **BASICS ONLY**. If you then use a module command, the AI first asks whether you want to leave BASICS ONLY.
 
-**[Download v1.1](https://github.com/rcswex/en-aiwl/releases/tag/v1.1)**　·　[User's manual (PDF)](manual/AIWL_Users_Manual.pdf)　·　[The Chinese original, ai-wenyan](https://github.com/rcswex/ai-wenyan)　·　[The book](https://rcswex.github.io/chinese2050/)
+**[Download v1.1.1](https://github.com/rcswex/en-aiwl/releases/tag/v1.1.1)**　·　[User's manual (PDF)](manual/AIWL_Users_Manual.pdf)　·　[The Chinese original, ai-wenyan](https://github.com/rcswex/ai-wenyan)　·　[The book](https://rcswex.github.io/chinese2050/)
 
 **Working in AIWL.** The AI answers in the same terse style. For you it is a working convention, not a requirement, and "yes, fine" will do. The skill comes with use: work this way for a while and it becomes a habit. In practice, work flows best when both sides use AIWL throughout. Anything in quotation marks may, by default, be in any style.
 
@@ -64,7 +64,7 @@ They are English counterparts of the usage table for Collaborative Wenyan (协�
 | TO DISK, IN CHAT | Save a file, or just write it in the conversation. |
 | AWAITING | I have finished, and await delivery. |
 
-## The 54 module commands
+## The 55 module commands
 
 Learn each module when you come to need it. An example and a common misreading for every command are in [the module table](SKILL.md#10-module-commands).
 
@@ -74,7 +74,7 @@ Learn each module when you come to need it. An example and a common misreading f
 | Approval | DRAFT IT, PASSED, GRANTED | DRAFT IT, the direction is right. PASSED, this draft is final. GRANTED clears deletion, payment and publication |
 | Base | BASE, HARD BASE, SOFT BASE, INNER BASE, OUTER BASE | Where the record is kept: on file, or only in the chat; private, or published |
 | Archive | ARCHIVE, FLUSH, READ BACK, PACK UP, BACKLOG, SETTLE, UNDO | Record changes, bring back what is unsettled, take back one step |
-| Stack | NEW TO STACK, STACK IT, SLOT IN, SAMPLE FIRST, PENDING, MARK STACK, PLUNGE, TRY PLUNGE, REHEARSE, FULL PLUNGE, EXECUTE, INK IN, SEAL STACK, PULL, LIST STACK, SORT STACK, STACK TOP, STACK BOTTOM, CHECK STACK, FISH, BIG STACK, GIANT STACK, OVERFLOW, PREVIEW | Take an idea from first note, through a marked-up sample, to the finished edition |
+| Stack | NEW TO STACK, STACK IT, SLOT IN, SAMPLE FIRST, SAMPLE, PENDING, MARK STACK, PLUNGE, TRY PLUNGE, REHEARSE, FULL PLUNGE, EXECUTE, INK IN, SEAL STACK, PULL, LIST STACK, SORT STACK, STACK TOP, STACK BOTTOM, CHECK STACK, FISH, BIG STACK, GIANT STACK, OVERFLOW, PREVIEW | Take an idea from first note, through a marked-up sample, to the finished edition |
 | Tracks | MAIN TRACK, SIDE TRACK, MERGE TRACK | Work on the side, then merge it back. Where the two disagree, the user chooses |
 | Tools | TOOLS, PLUG IN, READ ONLY, MAY WRITE, UNPLUG, DISPATCH, WAIT FOR, SCHEDULE, CAP | Say which stack may use which tool, and how far. Send out a helper, wait for an event or an hour, set a limit. Made for the AI tools of today, and in neither book. |
 
@@ -203,7 +203,7 @@ There is one master text, [SKILL.md](SKILL.md). Claude, ChatGPT and Gemini read 
 | Where | How |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/en-aiwl ~/.claude/skills/en-aiwl` |
-| Claude on the web or desktop | Download [en-aiwl-v1.1.zip](https://github.com/rcswex/en-aiwl/releases/download/v1.1/en-aiwl-v1.1.zip) and upload it on the skills page, without unpacking it |
+| Claude on the web or desktop | Download [en-aiwl-v1.1.1.zip](https://github.com/rcswex/en-aiwl/releases/download/v1.1.1/en-aiwl-v1.1.1.zip) and upload it on the skills page, without unpacking it |
 | ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer, and pick the same zip |
 | ChatGPT Plus, Pro | Paste [compact.md](prompts/compact.md) into custom instructions (limit 5,000 characters) |
 | ChatGPT Free, Go | Paste [mini.md](prompts/mini.md) into custom instructions (limit 1,500 characters) |
@@ -294,18 +294,19 @@ AIWL is the English version of [ai-wenyan](https://github.com/rcswex/ai-wenyan).
 | STACK IT | 入栈 | PLUG IN | 接 |
 | SLOT IN | 补栈 | READ ONLY | 只读 |
 | SAMPLE FIRST | 转栈 | MAY WRITE | 可写 |
-| PENDING | 悬置 | UNPLUG | 断器 |
-| MARK STACK | 注栈 | DISPATCH | 遣 |
-| PLUNGE | 闯 | WAIT FOR | 候 |
-| TRY PLUNGE | 试闯 | SCHEDULE | 定时 |
-| REHEARSE | 彩排 | CAP | 限额 |
+| SAMPLE | 出样 | UNPLUG | 断器 |
+| PENDING | 悬置 | DISPATCH | 遣 |
+| MARK STACK | 注栈 | WAIT FOR | 候 |
+| PLUNGE | 闯 | SCHEDULE | 定时 |
+| TRY PLUNGE | 试闯 | CAP | 限额 |
+| REHEARSE | 彩排 |  |  |
 
 ### Installing ai-wenyan
 
 | Where | How |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude on the web or desktop | Download [ai-wenyan-v1.1.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.1/ai-wenyan-v1.1.zip) and upload it on the skills page, without unpacking it |
+| Claude on the web or desktop | Download [ai-wenyan-v1.1.1.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.1.1/ai-wenyan-v1.1.1.zip) and upload it on the skills page, without unpacking it |
 | ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer, and pick the same zip |
 | ChatGPT Plus, Pro | Paste [compact.md](https://github.com/rcswex/ai-wenyan/blob/main/prompts/compact.md) into custom instructions (limit 5,000 characters) |
 | ChatGPT Free, Go | Paste [mini.md](https://github.com/rcswex/ai-wenyan/blob/main/prompts/mini.md) into custom instructions (limit 1,500 characters) |

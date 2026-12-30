@@ -143,7 +143,7 @@ These 47 terms belong to the same field in the dictionary. They are used in talk
 | 原问 | yuánwèn | the original question | What one really wanted to know before the follow-ups changed it. | 380 |
 | 走通 | zǒutōng | walk it through | Try a procedure from end to end and prove that it works. | 383 |
 
-## 3. The 54 module commands
+## 3. The 55 module commands
 
 | Command | Chinese |
 | --- | --- |
@@ -165,6 +165,7 @@ These 47 terms belong to the same field in the dictionary. They are used in talk
 | STACK IT | 入栈 |
 | SLOT IN | 补栈 |
 | SAMPLE FIRST | 转栈 |
+| SAMPLE | 出样 |
 | PENDING | 悬置 |
 | MARK STACK | 注栈 |
 | PLUNGE | 闯 |

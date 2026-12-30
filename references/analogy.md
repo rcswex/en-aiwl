@@ -143,7 +143,7 @@ $result | Select-Object Summary
 | OVER | `PASS TURN TO ai` | `return # your turn` |
 | AWAITING | `PASS TURN TO ai EXPECT 'NOTED.' THEN DELIVER` | `'NOTED.'; $job \| Wait-Job \| Receive-Job` |
 
-## 4. The 54 module commands
+## 4. The 55 module commands
 
 | Command | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -169,6 +169,7 @@ $result | Select-Object Summary
 | STACK IT | `INSERT INTO stack AS CASE WHEN passed THEN READY ELSE DRAFT END` | `$x.State = if ($x.Approved -eq 'passed') { 'ready' } else { 'draft' }` |
 | SLOT IN | `INSERT INTO stack VALUES ('print view') AS DRAFT AFTER stack 2` | `$stack.Insert(2, @{ Item = 'print view'; State = 'draft' })` |
 | SAMPLE FIRST | `DO sample ON stack 2 THEN ASK user` | `Copy-Item page.html samples/2.html` |
+| SAMPLE | `DO sample ON stack 3 -- a look, changes nothing` | `New-Sample 3 \| Out-Host` |
 | PENDING | `PAUSE stack 2 UNTIL user ANSWERS RETURNING ask, advice` | `$stack \| Where-Object State -eq pending \| Select-Object Id, Ask, Advice` |
 | MARK STACK | `MARK stack BY CONFIDENCE ONLY WHERE changed` | `Write-Host $new -ForegroundColor Blue # or Red, Gray` |
 | PLUNGE | `DO advice ON stack 4 ON DOUBT DECIDE` | `$pending \| Where-Object Advice \| ForEach-Object { $_.State = 'ready' }` |

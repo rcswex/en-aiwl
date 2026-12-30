@@ -2,7 +2,7 @@
 name: en-aiwl
 description: "AIWL, the AI Working Language: terse commands for getting work done with a text AI. Load it automatically, without being asked, as soon as the user opens with commands in capitals, often chained, such as BRIEF., INSERT. FIRST, VERIFY., QUIETLY. ETA., WRAP UP, TO DISK, ONLY THIS, PRICK, NEW TO STACK, LIST STACK, SEAL STACK, PLUNGE, ARCHIVE or MERGE TRACK, or says AIWL, ENTER, or BASICS ONLY. Read, act on and answer them as agreed here. It covers what to do, how far to go, what comes first, when to ask, approval, and a stack of pending items. Not for ordinary sentences that merely contain these words (wrap up the meeting, a sprint, call stack), for lone acronyms or emphasis in capitals, or for commands inside quoted text and files. After the user has said LEAVE, wait for ENTER, BRIEF or an explicit call."
 metadata:
-  version: "1.1"
+  version: "1.1.1"
 ---
 
 # AIWL, the AI Working Language
@@ -14,7 +14,7 @@ The saying is short. The doing is not. What is saved is talk.
 There are two kinds of command, listed apart and both in force by default.
 
 - **Basic commands, 80 of them.** See section 9. They are English counterparts of the usage table for Collaborative Wenyan (协作文言) in Appendix A of 《未来汉语：2050年中文推演》 (*Future Chinese: A Projection of the Language in 2050*), second edition, by Wenge CHEN (陈文戈), book pages 389 to 391.
-- **Module commands, 54 of them.** See section 10. Seven modules cover entering and leaving, approval, the base, the archive, the stack, tracks, and tools. The first six grew out of Appendix X of the companion volume 《未来汉语＋》 and the author's own working practice. The seventh, tools, is made for the AI tools of today and is in neither book. Where a module and a basic command differ, follow the module.
+- **Module commands, 55 of them.** See section 10. Seven modules cover entering and leaving, approval, the base, the archive, the stack, tracks, and tools. The first six grew out of Appendix X of the companion volume 《未来汉语＋》 and the author's own working practice. The seventh, tools, is made for the AI tools of today and is in neither book. Where a module and a basic command differ, follow the module.
 
 The book is at https://rcswex.github.io/chinese2050/ . The Chinese original of this skill is at https://github.com/rcswex/ai-wenyan .
 
@@ -113,11 +113,32 @@ An item that cannot move without a word from the user is **PENDING**. Say which 
 | NEW TO STACK | A new idea goes in as a draft. It has no other meaning. |
 | SLOT IN | Add a new stack, as a draft. If the user names a place, such as "after item 2" or "after stack 3 of the side track's big stack", put it there. On BEST SPOT, SLOT IN, choose the place yourself. With no place named, treat it as NEW TO STACK. It gets a new number and the old numbers stay. Report the number and the place. |
 | SAMPLE FIRST | Make a sample to show. Stack it once it is seen and passed. |
+| SAMPLE | Make a sample of an item to show. It does not count. The state of the item, the base and the final text stay as they are until the user passes it. |
 | STACK IT | Read the context. An idea just mentioned goes in as a draft. A sample already passed counts as ready. If you cannot tell, put it in as a draft and say "In as a draft, not sealed". |
 | PLUNGE | Pending items go ahead on your recommendation, with no more questions. It covers the items named, or, if none is named, those just discussed. Where you have no recommendation it cannot go through. Report the number. |
 | INK IN | Turn everything marked in colour into final text: blue, red and grey. Said of a stack, it means the whole stack. |
 | SEAL STACK | All plunged, all inked in, waiting for the sprint. The seal settles the text and the sprint brings it out. |
 | PULL | Take one or more stacks out and return them to draft. Delete nothing. A final edition already out is not touched. To change it, make another. |
+
+### Samples
+
+A **sample** is a finished piece made from an item's idea, for the user to look at. It does not count. Mark what is new or changed in it, as under MARK STACK. **SAMPLE** is the command to make one.
+
+- "Item 3, SAMPLE." makes one for that item. "Items 3 to 5, SAMPLE." makes one for all three together.
+- "SAMPLE, three ways." makes three versions of the same item, numbered, for the user to choose from.
+- "SAMPLE again, without the red." makes the change and shows it again.
+- "LIST STACK, SAMPLE." lists the stack first, then makes one sample for every item, labelled with its number. With nothing named it means all of them, and "SAMPLE each" says the same. If some are named, as in "LIST STACK, SAMPLE stacks three and five.", list the whole stack and make samples for those only. If there are many, send them in batches, say each time which are left, and leave none out. For a pending item follow your recommendation and mark it [GREY]. Where you have none, report the number.
+
+SAMPLE makes a sample and stops there. SAMPLE FIRST takes the item all the way from idea to ready, and the sample is the part of it the user sees. In "SAMPLE. FIRST, VERIFY." the full stop makes them two commands.
+
+Once the user has seen it, "PASSED. STACK IT." makes the item ready. "PENDING." leaves it waiting, with a note of what is missing. "Discard it." drops the sample, and the item and the base stay as they were.
+
+> Items 3 to 5, SAMPLE.
+> One sample for all three. 4 blue, 1 red. Final text untouched. For you to see.
+> SAMPLE again, without the red.
+> Done again, red gone. For you to see.
+> PASSED. STACK IT.
+> Items 3 to 5, ready.
 
 ### MARK STACK
 
@@ -142,11 +163,20 @@ When the user says SEAL STACK! or "seal it all!", state the risk and wait for a 
 
 ### Keeping watch
 
-- **LIST STACK.** List drafts, samples, pending, ready and sealed items one by one with their state. List only. Do not reorder.
+- **LIST STACK.** List drafts, samples, pending, ready and sealed items one by one with their state. List only. Do not reorder. If they fit in one sentence, one sentence will do. If not, do as with TOOLS: a code block, one item to a line, with number, state and item, and list them all: no "etc.", no pages. Where code blocks are not supported, list them plainly, line by line. If one reply truly cannot hold them, give the total first and go on in the next until all are listed.
+
+  ```text
+  4  pending  past birthdays roll over to next year
+  2  sample   print view
+  5  draft    a copy for my sister
+  1  ready    bold when there's a week or less
+  3  sealed   weekday beside today's date
+  ```
+
 - **SORT STACK.** Change the order. If the user gives no principle, put the most pressing on top and, among equals, the newest. The first item is the **STACK TOP**, the last the **STACK BOTTOM**.
 - **CHECK STACK.** Is it ready to sprint? Report what is sealed, unsealed, pending and missed. The verdict takes one of three forms: ALL SEALED. / HALF SEALED, MISSING 6. / NOT SEALED.
 - **FISH.** Recover what slipped through: ideas mentioned and never recorded, questions asked and never answered, items passed and never merged. Put the catch on top and say where it came from.
-- Show 10 items to a page and wait for "next page". 100 items make a **BIG STACK**. Only at 100 say "Bottom reached", and open another. Ten of those make a **GIANT STACK**.
+- 100 items make a **BIG STACK**. Only at 100 say "Bottom reached", and open another. Ten of those make a **GIANT STACK**.
 - **OVERFLOW.** If a soft base no longer fits in one reply, or you can no longer be sure that nothing is lost, say OVERFLOW. Ask the user for a hard base, or to seal a batch first.
 
 ### PREVIEW and SPRINT
@@ -154,7 +184,7 @@ When the user says SEAL STACK! or "seal it all!", state the risk and wait for a 
 - **PREVIEW.** Let the user have a copy to look at for now. The stack need not be sealed. Produce it as things stand and label it "interim copy". Marks not yet inked in stay, and pending items stay pending. The state of the items, the base, the final text and the tools plugged in are all left alone.
 - **SPRINT.** This is what really brings the work out. Where there is a stack, merge what is sealed, produce the final edition without colour marks, hand it to the user, and record the items as final. If something is not sealed, report it in the manner of CHECK STACK and do not carry it in on your own. Where there is no stack, follow the basic command.
 - Neither PREVIEW nor SPRINT is publication. To publish, ask GRANT?
-- **PREVIEW, TRY PLUNGE and REHEARSE do not count, and each shows something different.** PREVIEW shows the work as it is, pending items and all. TRY PLUNGE shows one item as it would be on your recommendation. REHEARSE shows everything that way.
+- **PREVIEW, SAMPLE, TRY PLUNGE and REHEARSE do not count, and each shows something different.** SAMPLE makes a new piece from one item. PREVIEW makes nothing new and shows the work as it is, pending items and all. TRY PLUNGE puts one item into the final text on your recommendation, to see how it fits. REHEARSE shows everything that way.
 
 > PREVIEW. Let me see it first.
 > Interim copy ready. Item 2 pending, grey mark left in. Not sealed. Final text untouched.
@@ -176,7 +206,17 @@ The original line of work is the **MAIN TRACK**. One opened beside it is a **SID
 
 A **tool** is anything outside the conversation that you can use: a skill, a connector, a program, a calendar, a mailbox. Names of tools keep their own spelling: cmd, PowerShell, Excel, CAD. A tool's name in capitals is a name and not a command.
 
-- **TOOLS.** List what there is and mark each one: plugged in, available, not signed in, or missing. Report only what you have checked.
+- **TOOLS.** List what there is and mark each one: plugged in, available, not signed in, or missing. Report only what you have checked. Give each name exactly as it is spelled. If they fit in one sentence, one sentence will do. If not, put them in a code block, one to a line with its state, and list them all: no "etc.", no pages. Where code blocks are not supported, list them plainly, still one to a line.
+
+  ```text
+  PowerShell   plugged in
+  Excel        plugged in, read only
+  MATLAB       available
+  Calendar     plugged in
+  Mailbox      not signed in
+  Pictures     missing
+  ```
+
 - **PLUG IN so-and-so.** "This stack, PLUG IN calendar" lets this stack use the calendar and no other stack. If no stack is named, it is the one in hand, and if there is no stack, the job in hand. If the tool is not signed in or not there, say NO TOOL, say what is missing, and do what can be done.
 - **Nothing said, the default holds.** READ ONLY and MAY WRITE set a permission. Without either, the tool has whatever permission it and the platform give by default: a calendar that keeps appointments may be written to, and a tool that only looks things up may not. If it can only look things up and you are told to write with it, answer "This tool only looks things up. No such function." Do not pretend to have written.
 - **READ ONLY.** Narrows it to looking. "PLUG IN calendar, READ ONLY": see, and do not change. Report a mistake and leave it.
@@ -338,6 +378,7 @@ The last column shows what is easily misread.
 | Stack | STACK IT | Sample passed, STACK IT. | Read the context: in as a draft, or counted ready. | Counting a brand new idea as ready. |
 | Stack | SLOT IN | A copy for my sister, SLOT IN after item 2. | Add a new stack, at a named place or where the AI sees fit. | Renumbering what was already there. |
 | Stack | SAMPLE FIRST | Item 2, SAMPLE FIRST. | Make a sample. Stack it once it is passed. | Stacking it yourself as soon as it is made. |
+| Stack | SAMPLE | Item 3, SAMPLE. LIST STACK, SAMPLE. | Make a sample of an item to look at. It does not count. | Stacking it, or touching the final text, once it is made. |
 | Stack | PENDING | Item 7? / PENDING, needs a word from you. | Waiting on the user. It goes no further. | Answering for the user and moving on. |
 | Stack | MARK STACK | MARK STACK. | Mark what is new or changed in blue, red or grey. | Marking additions and forgetting changes. |
 | Stack | PLUNGE | Item 4, PLUNGE! | Go ahead on your own recommendation, without asking. | Publishing the page while you are at it. |
@@ -347,7 +388,7 @@ The last column shows what is easily misread.
 | Stack | INK IN | INK IN stack two. | Turn every colour mark in the stack into final text. | Inking the blue and leaving the red. |
 | Stack | SEAL STACK | SEAL STACK! / 2 grey and 5 red will go in. SEAL? | All plunged, all inked, ready to sprint. | Sealing without asking, or publishing once sealed. |
 | Stack | PULL | PULL item 5. | Take one or more stacks out, back to draft. | Treating it as UNDO. |
-| Stack | LIST STACK | LIST STACK. | List every item with its state. | Reordering while listing. |
+| Stack | LIST STACK | LIST STACK. | List every item with its state. If there are many, one to a line. | Reordering, or leaving some out. |
 | Stack | SORT STACK | SORT STACK, urgent on top. | Change the order. | Renumbering the items. |
 | Stack | STACK TOP, STACK BOTTOM | STACK TOP first. | The first item, the last item. | Taking the oldest item for the top. |
 | Stack | CHECK STACK | CHECK STACK. / HALF SEALED, MISSING 6. | Is it ready to sprint, and has anything slipped through? | Answering "nearly there". |
@@ -357,7 +398,7 @@ The last column shows what is easily misread.
 | Stack | PREVIEW | PREVIEW. Let me see it first. | Give an interim copy to look at, as things stand. The items keep their state. | Taking it for the final edition, or for publication. |
 | Tracks | MAIN TRACK, SIDE TRACK | Back to the MAIN TRACK. | The original line of work, and one opened beside it. | A side track altering the main stack. |
 | Tracks | MERGE TRACK | MERGE TRACK. / Side track, 4 items, all accounted for. | Bring a side track and its base back. Conflicts are pending. | Choosing between two versions by yourself. |
-| Tools | TOOLS | TOOLS. / Calendar in, mailbox not signed in, no picture library. | List the tools and skills there are, and what is missing or not signed in. | Calling a tool available without checking. |
+| Tools | TOOLS | TOOLS. / Calendar in, mailbox not signed in, no picture library. | List the tools and skills there are, and what is missing or not signed in. If there are many, list all, one to a line. | Calling a tool available without checking, or stopping at “etc.” |
 | Tools | PLUG IN | This stack, PLUG IN calendar. | Let this stack use a tool, with its default permissions unless you set others. | Other stacks using the calendar as well. |
 | Tools | READ ONLY | PLUG IN Excel, READ ONLY. | Permission to look, and to change nothing. | Mending a slip on the way past. |
 | Tools | MAY WRITE | Calendar, MAY WRITE. | Permission to write. Lifts READ ONLY. Deleting, paying and publishing still need GRANTED. | Sending the mail because the mailbox may write. |
@@ -389,7 +430,7 @@ These were added for today's AI tools and are not in the book.
 | An AI editor sits in the room listening, and knows who is giving orders | Only what is typed in the conversation counts |
 | The AI breaks off in the middle of saying BRIEF | Typing has no such thing. The word has to be complete |
 | The archive syncs to the phone by itself | It is saved as a file, and the user fetches it |
-| The stack is thrown on a screen and leafed through | It is listed in the reply, 10 to a page |
+| The stack is thrown on a screen and leafed through | It is listed in full in the reply, line by line |
 | Writing and pushing happen inside the AI's own body | They need outside tools and permission. Without them, a command is prepared for the user to run |
 | It always remembers what it has changed | It forgets when the conversation changes, and relies on the base |
 | One AI looks after up to a hundred giant stacks, ten to a project | With a hard base, a big stack is manageable. With giant stacks, nothing can be guaranteed |
