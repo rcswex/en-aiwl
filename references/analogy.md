@@ -37,6 +37,8 @@ CREATE TABLE stack (id, item, state, ask, advice,
   mark, urgent, ord, changed);
 -- the archive
 CREATE TABLE log (id, note, settled);
+-- the base
+CREATE TABLE base (path, kind, stack_id, version);
 ```
 
 ## 2. A whole line
@@ -143,7 +145,7 @@ $result | Select-Object Summary
 | OVER | `PASS TURN TO ai` | `return # your turn` |
 | AWAITING | `PASS TURN TO ai EXPECT 'NOTED.' THEN DELIVER` | `'NOTED.'; $job \| Wait-Job \| Receive-Job` |
 
-## 4. The 55 module commands
+## 4. The 58 module commands
 
 | Command | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -153,11 +155,14 @@ $result | Select-Object Summary
 | DRAFT IT | `APPROVE stack 3 FOR DRAFT` | `New-Item draft/3.md` |
 | PASSED | `APPROVE stack 3 FOR MERGE` | `git merge draft-3` |
 | GRANTED | `GRANT PUBLISH ON doc TO ai ONCE` | `if ((Read-Host "$list GRANT?") -eq 'GRANTED') { git push origin main }` |
-| BASE | `REPORT kind FROM base -- hard, soft or none` | `Test-Path stack.md` |
-| HARD BASE | `SAVE stack TO FILE 'stack.md'` | `$stack \| Set-Content stack.md` |
-| SOFT BASE | `SAY stack -- gone with the session` | `$stack \| Out-Host # gone with the session` |
-| INNER BASE | `REVOKE SELECT ON inner_doc FROM PUBLIC` | `Add-Content .gitignore 'inner/'` |
-| OUTER BASE | `GRANT SELECT ON outer_doc TO PUBLIC` | `git remote get-url origin` |
+| BASE | `REPORT kind, path FROM base -- hard, soft or none` | `Get-ChildItem base -Recurse` |
+| HARD BASE | `SAVE stack, sample, source TO base BY stack_id` | `Copy-Item stack.md, samples, src base -Recurse` |
+| SOFT BASE | `SAVE stack TO FILE 'stack.md' -- text only` | `$stack \| Set-Content stack.md # no samples` |
+| NO BASE | `SAY stack WITH 'not saved, gone with the session'` | `$stack \| Out-Host; Write-Warning 'not saved, gone with the session'` |
+| INNER BASE | `SELECT * FROM base -- transcripts and past versions too` | `Get-ChildItem base -Recurse -Force` |
+| OUTER BASE | `SELECT * FROM base WHERE kind IN ('product', 'source')` | `Copy-Item product, src outer -Recurse # GRANT? first` |
+| DELIVERABLE | `SELECT * FROM base WHERE kind = 'product'` | `Get-ChildItem outer/product` |
+| DELIVERY | `SELECT * FROM base WHERE kind = 'product' -- same as DELIVERABLE` | `Get-ChildItem outer/product # same as DELIVERABLE` |
 | ARCHIVE | `SAVE stack TO ARCHIVE ONLY WHERE changed` | `git add -u; git commit -m 'changes only'` |
 | FLUSH | `SAVE stack TO ARCHIVE ONLY WHERE changed NOW` | `$writer.Flush()` |
 | READ BACK | `ASK user EACH item FROM log WHERE NOT settled` | `foreach ($x in $backlog) { Read-Host $x }` |

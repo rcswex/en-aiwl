@@ -1,6 +1,26 @@
-# How to write stack.md
+# How to lay out the base and write stack.md
 
-A hard base is a file. A soft base is a code block at the end of a reply. The form is the same: one line per item, and a number once given is never reassigned.
+## Laying out the base
+
+A hard base is a folder. Put the item number in the file name, and it is plain which item a file belongs to.
+
+```text
+days-left/        inner base, the complete copy
+  stack.md        the stack record
+  samples/        such as 2.html, the sample for item 2
+  sources/        pages, pictures, data
+  transcripts/
+  versions/
+outer/            filled only once GRANTED
+  deliverables/
+  sources/
+```
+
+A soft base has only text, such as stack.md. No base has no file and is only in the context. An existing project keeps the layout it has. Do not move things for this.
+
+## Writing stack.md
+
+Hard or soft, the base keeps the stack in stack.md. With no base, write the same thing in a code block at the end of a reply. One line per item, and a number once given is never reassigned.
 
 ```text
 # Stack: Days to Go

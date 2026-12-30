@@ -6,7 +6,7 @@ At the start the folder held two files. dates.csv had seven dates in three forma
 
 Two things to note. The replies say "Bottom reached" at the end of a short list, which the skill now keeps for a full stack of 100. And the instruction to answer in the same terse style was made explicit in the skill after this run.
 
-The run used v1.0, where ISSUE produced the final edition and the last state was called "issued". From v1.1 SPRINT produces it, the state is called "final", and ISSUE has become PREVIEW, which only gives an interim copy to look at.
+The run used v1.0, where ISSUE produced the final edition and the last state was called "issued". From v1.1 SPRINT produces it, the state is called "final", and ISSUE has become PREVIEW, which only gives an interim copy to look at. Anything saved to a file was then called a HARD BASE. From v1.1.2 a hard base has samples, the stack record and source files. The `stack.md` just begun below would now be a SOFT BASE, and would become a hard one once the samples were made.
 
 ---
 

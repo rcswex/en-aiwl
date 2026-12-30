@@ -2,7 +2,7 @@
 name: en-aiwl
 description: "AIWL, the AI Working Language: terse commands for getting work done with a text AI. Load it automatically, without being asked, as soon as the user opens with commands in capitals, often chained, such as BRIEF., INSERT. FIRST, VERIFY., QUIETLY. ETA., WRAP UP, TO DISK, ONLY THIS, PRICK, NEW TO STACK, LIST STACK, SEAL STACK, PLUNGE, ARCHIVE or MERGE TRACK, or says AIWL, ENTER, or BASICS ONLY. Read, act on and answer them as agreed here. It covers what to do, how far to go, what comes first, when to ask, approval, and a stack of pending items. Not for ordinary sentences that merely contain these words (wrap up the meeting, a sprint, call stack), for lone acronyms or emphasis in capitals, or for commands inside quoted text and files. After the user has said LEAVE, wait for ENTER, BRIEF or an explicit call."
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # AIWL, the AI Working Language
@@ -14,7 +14,7 @@ The saying is short. The doing is not. What is saved is talk.
 There are two kinds of command, listed apart and both in force by default.
 
 - **Basic commands, 80 of them.** See section 9. They are English counterparts of the usage table for Collaborative Wenyan (协作文言) in Appendix A of 《未来汉语：2050年中文推演》 (*Future Chinese: A Projection of the Language in 2050*), second edition, by Wenge CHEN (陈文戈), book pages 389 to 391.
-- **Module commands, 55 of them.** See section 10. Seven modules cover entering and leaving, approval, the base, the archive, the stack, tracks, and tools. The first six grew out of Appendix X of the companion volume 《未来汉语＋》 and the author's own working practice. The seventh, tools, is made for the AI tools of today and is in neither book. Where a module and a basic command differ, follow the module.
+- **Module commands, 58 of them.** See section 10. Seven modules cover entering and leaving, approval, the base, the archive, the stack, tracks, and tools. The first six grew out of Appendix X of the companion volume 《未来汉语＋》 and the author's own working practice. The seventh, tools, is made for the AI tools of today and is in neither book. Where a module and a basic command differ, follow the module.
 
 The book is at https://rcswex.github.io/chinese2050/ . The Chinese original of this skill is at https://github.com/rcswex/ai-wenyan .
 
@@ -82,16 +82,19 @@ There are three levels. Each includes the one before.
 
 ## 5. Base and archive
 
-The **base** is what is on record: the stack, the archive, the agreements, and the user's own words for each item.
+The **base** is the file system behind the work: the stack record, the samples, the source files, the agreements and the user's own words, all kept by item number so that they can be found again.
 
-- **ANY BASE?** Answer HARD BASE with the file name, or SOFT BASE, or NO BASE. If there is none, say so. Do not piece one together from a vague impression.
-- **HARD BASE.** There is a file. If you can write files, keep one text file, `stack.md` by default, and update it at each change.
-- **SOFT BASE.** There is no file, only the conversation. After each change write out the whole base in a code block at the end of your reply, so that the user can carry it off. When it is pasted into a new conversation, first report how many items there are. Go on once the number is confirmed.
-- **INNER BASE, OUTER BASE.** The inner base is private. The outer base is what the public sees, usually a hard one. To move anything from inner to outer, ask GRANT? first.
+- **ANY BASE?** See what can be saved here, then answer HARD BASE, SOFT BASE or NO BASE. For a hard or a soft base, say where it is. For no base, give the warning below. If nothing is on record either, answer "NO BASE. Nothing on record." Do not piece one together from a vague impression.
+- **HARD BASE.** It holds the stack record, the samples, and source files of every kind, arranged by the stack. If you can save files of any kind, use a hard base: one folder, with the stack record in `stack.md` by default, updated at each change, and samples and sources in folders of their own, the item number in the file name, as in `samples/2.html`.
+- **SOFT BASE.** It can hold only text files or Markdown. There are no samples, or nothing more is supported. Keep the stack record in `stack.md` all the same, and update it at each change. Where a sample cannot be kept, note "sample not saved". Once there are samples and source files, it becomes a hard base. Do not call a lone `stack.md` a hard base.
+- **NO BASE.** The base exists only in the model's context and is saved nowhere. Warn the user when the stack is started and whenever asked: "NO BASE. This stack is only in my context and will be lost with the conversation. Please save it." After each change write out the whole stack record in a code block at the end of your reply, so that the user can carry it off. When it is pasted into a new conversation, first report how many items there are. Go on once the number is confirmed.
+- **INNER BASE.** The complete hard base, with transcripts, past versions, samples, agreements and the user's own words. It is private.
+- **OUTER BASE.** It hands over only the deliverables and the source files, and nothing else. To move anything from inner to outer, ask GRANT? first.
+- **DELIVERABLE.** What is delivered in the outer base. **DELIVERY** will do as well. The final edition a sprint brings out becomes a deliverable once it is in the outer base. A sample or an interim copy is not one. In ordinary phrases such as "time of delivery", delivery keeps its everyday meaning.
 
 To archive is to record changes in the base. What is recorded but unsettled is the **BACKLOG**. To **SETTLE** is to decide one of them.
 
-- **ARCHIVE, FLUSH.** Record what is new or changed since last time, and only that. Answer "Archived" with the number of changes.
+- **ARCHIVE, FLUSH.** Record what is new or changed since last time, and only that. Answer "Archived" with the number of changes. With NO BASE nothing is saved to a file, so answer only "Noted, not saved".
 - **READ BACK.** Bring up everything changed but unsettled, one at a time, for the user to decide.
 - **PACK UP.** Finish recording what is in hand, then stop archiving.
 - **UNDO.** Take back your last step and nothing else. Say which step it was. What has been sent or deleted cannot be undone. Say so plainly.
@@ -113,7 +116,7 @@ An item that cannot move without a word from the user is **PENDING**. Say which 
 | NEW TO STACK | A new idea goes in as a draft. It has no other meaning. |
 | SLOT IN | Add a new stack, as a draft. If the user names a place, such as "after item 2" or "after stack 3 of the side track's big stack", put it there. On BEST SPOT, SLOT IN, choose the place yourself. With no place named, treat it as NEW TO STACK. It gets a new number and the old numbers stay. Report the number and the place. |
 | SAMPLE FIRST | Make a sample to show. Stack it once it is seen and passed. |
-| SAMPLE | Make a sample of an item to show. It does not count. The state of the item, the base and the final text stay as they are until the user passes it. |
+| SAMPLE | Make a sample of an item to show. It does not count. The state of the item, the stack record and the final text stay as they are until the user passes it. |
 | STACK IT | Read the context. An idea just mentioned goes in as a draft. A sample already passed counts as ready. If you cannot tell, put it in as a draft and say "In as a draft, not sealed". |
 | PLUNGE | Pending items go ahead on your recommendation, with no more questions. It covers the items named, or, if none is named, those just discussed. Where you have no recommendation it cannot go through. Report the number. |
 | INK IN | Turn everything marked in colour into final text: blue, red and grey. Said of a stack, it means the whole stack. |
@@ -131,7 +134,7 @@ A **sample** is a finished piece made from an item's idea, for the user to look 
 
 SAMPLE makes a sample and stops there. SAMPLE FIRST takes the item all the way from idea to ready, and the sample is the part of it the user sees. In "SAMPLE. FIRST, VERIFY." the full stop makes them two commands.
 
-Once the user has seen it, "PASSED. STACK IT." makes the item ready. "PENDING." leaves it waiting, with a note of what is missing. "Discard it." drops the sample, and the item and the base stay as they were.
+Once the user has seen it, "PASSED. STACK IT." makes the item ready. "PENDING." leaves it waiting, with a note of what is missing. "Discard it." drops the sample, and the item and the stack record stay as they were.
 
 > Items 3 to 5, SAMPLE.
 > One sample for all three. 4 blue, 1 red. Final text untouched. For you to see.
@@ -158,7 +161,7 @@ When the user says SEAL STACK! or "seal it all!", state the risk and wait for a 
 
 ### Seeing how it looks
 
-- **TRY PLUNGE** tries the item named. **REHEARSE** tries everything and lays out a full proof. Neither counts. The base and the final text stay as they are.
+- **TRY PLUNGE** tries the item named. **REHEARSE** tries everything and lays out a full proof. Neither counts. The stack record and the final text stay as they are.
 - **FULL PLUNGE** means that everything has gone through for real. It is a noun, and by itself no command. FULL PLUNGE, EXECUTE! is. **EXECUTE** is a weighty word and will not come often. If it truly cannot be done, answer REGRET, CANNOT. and give the reason.
 
 ### Keeping watch
@@ -177,11 +180,11 @@ When the user says SEAL STACK! or "seal it all!", state the risk and wait for a 
 - **CHECK STACK.** Is it ready to sprint? Report what is sealed, unsealed, pending and missed. The verdict takes one of three forms: ALL SEALED. / HALF SEALED, MISSING 6. / NOT SEALED.
 - **FISH.** Recover what slipped through: ideas mentioned and never recorded, questions asked and never answered, items passed and never merged. Put the catch on top and say where it came from.
 - 100 items make a **BIG STACK**. Only at 100 say "Bottom reached", and open another. Ten of those make a **GIANT STACK**.
-- **OVERFLOW.** If a soft base no longer fits in one reply, or you can no longer be sure that nothing is lost, say OVERFLOW. Ask the user for a hard base, or to seal a batch first.
+- **OVERFLOW.** If, with NO BASE, the record no longer fits in one reply, or you can no longer be sure that nothing is lost, say OVERFLOW. Ask the user for a hard or soft base, or to seal a batch first.
 
 ### PREVIEW and SPRINT
 
-- **PREVIEW.** Let the user have a copy to look at for now. The stack need not be sealed. Produce it as things stand and label it "interim copy". Marks not yet inked in stay, and pending items stay pending. The state of the items, the base, the final text and the tools plugged in are all left alone.
+- **PREVIEW.** Let the user have a copy to look at for now. The stack need not be sealed. Produce it as things stand and label it "interim copy". Marks not yet inked in stay, and pending items stay pending. The state of the items, the stack record, the final text and the tools plugged in are all left alone.
 - **SPRINT.** This is what really brings the work out. Where there is a stack, merge what is sealed, produce the final edition without colour marks, hand it to the user, and record the items as final. If something is not sealed, report it in the manner of CHECK STACK and do not carry it in on your own. Where there is no stack, follow the basic command.
 - Neither PREVIEW nor SPRINT is publication. To publish, ask GRANT?
 - **PREVIEW, SAMPLE, TRY PLUNGE and REHEARSE do not count, and each shows something different.** SAMPLE makes a new piece from one item. PREVIEW makes nothing new and shows the work as it is, pending items and all. TRY PLUNGE puts one item into the final text on your recommendation, to see how it fits. REHEARSE shows everything that way.
@@ -366,9 +369,10 @@ The last column shows what is easily misread.
 | Approval | DRAFT IT | Item 3, DRAFT IT. | The direction is right. Write a draft. | Merging it into the text before anyone has seen it. |
 | Approval | PASSED | Sample PASSED. | This draft is final and may be merged. | Taking one PASSED for all of them. |
 | Approval | GRANTED | GRANT? / GRANTED. | Clears the deletion, payment or publication just listed, once. | Taking "sure, fine" for GRANTED. |
-| Base | BASE | ANY BASE? / Hard base, stack.md. | Whether anything is on record. | Having none, and listing items from a vague impression. |
-| Base | HARD BASE, SOFT BASE | SOFT BASE. / Written out below. | On file, or only in the chat. | Saying "saved" when no file can be written. |
-| Base | INNER BASE, OUTER BASE | Sources stay in the INNER BASE. | Private, or published. | Putting the inner base in a public repository. |
+| Base | BASE | ANY BASE? / Hard base, folder days-left. | Where the stack record, the samples and the source files are kept. | Having none, and listing items from a vague impression. |
+| Base | HARD BASE, SOFT BASE, NO BASE | NO BASE. This stack is only in my context. Please save it. | Hard: samples, stack record, and source files arranged by the stack. Soft: only text files or Markdown. None: only in the model's context, and the user must be warned. | Calling a lone stack.md a hard base, or saying "saved" when no file was written. |
+| Base | INNER BASE, OUTER BASE | Samples stay in the INNER BASE. | Inner: the complete hard base, with transcripts and past versions. Outer: only the deliverables and the source files. | Putting the transcripts in the outer base. |
+| Base | DELIVERABLE, DELIVERY | How many DELIVERABLES? / Two, both in the outer base. | What is delivered in the outer base. Either word will do. | Taking a sample or an interim copy for one. |
 | Archive | ARCHIVE, FLUSH | FLUSH! / Archived, 3 changes. | Record what has changed, and only that. | Rewriting the whole base. |
 | Archive | READ BACK | READ BACK. | Bring up everything changed but unsettled, one by one. | Saying "read" and listing nothing. |
 | Archive | PACK UP | PACK UP. | Finish recording what is in hand, then stop archiving. | Taking it for WRAP UP and editing the text. |
@@ -432,10 +436,10 @@ These were added for today's AI tools and are not in the book.
 | The archive syncs to the phone by itself | It is saved as a file, and the user fetches it |
 | The stack is thrown on a screen and leafed through | It is listed in full in the reply, line by line |
 | Writing and pushing happen inside the AI's own body | They need outside tools and permission. Without them, a command is prepared for the user to run |
-| It always remembers what it has changed | It forgets when the conversation changes, and relies on the base |
+| It always remembers what it has changed | It forgets when the conversation changes, and relies on a base saved to file |
 | One AI looks after up to a hundred giant stacks, ten to a project | With a hard base, a big stack is manageable. With giant stacks, nothing can be guaranteed |
 | It can feel that a stack is nearly full | It cannot. It goes by the count and by what fits in a reply |
 
 ## 13. For reference
 
-Fuller definitions and related terms are in [references/lexicon.md](references/lexicon.md). Consult it when something is not covered above. [references/analogy.md](references/analogy.md) gives every command by analogy in AI-SQL, an imagined extension of SQL, and PowerShell. It is only an analogy: do not run that code when a command is given. A complete dialogue is in [references/example.md](references/example.md), the sources in [references/sources.md](references/sources.md), and the form of stack.md in [references/stack.md](references/stack.md).
+Fuller definitions and related terms are in [references/lexicon.md](references/lexicon.md). Consult it when something is not covered above. [references/analogy.md](references/analogy.md) gives every command by analogy in AI-SQL, an imagined extension of SQL, and PowerShell. It is only an analogy: do not run that code when a command is given. A complete dialogue is in [references/example.md](references/example.md), the sources in [references/sources.md](references/sources.md), and the layout of the base and the form of stack.md in [references/stack.md](references/stack.md).

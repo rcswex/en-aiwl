@@ -143,7 +143,7 @@ These 47 terms belong to the same field in the dictionary. They are used in talk
 | 原问 | yuánwèn | the original question | What one really wanted to know before the follow-ups changed it. | 380 |
 | 走通 | zǒutōng | walk it through | Try a procedure from end to end and prove that it works. | 383 |
 
-## 3. The 55 module commands
+## 3. The 58 module commands
 
 | Command | Chinese |
 | --- | --- |
@@ -154,8 +154,9 @@ These 47 terms belong to the same field in the dictionary. They are used in talk
 | PASSED | 准 |
 | GRANTED | 钦了 |
 | BASE | 底 |
-| HARD BASE, SOFT BASE | 实底、虚底 |
+| HARD BASE, SOFT BASE, NO BASE | 实底、虚底、无底 |
 | INNER BASE, OUTER BASE | 内底、外底 |
+| DELIVERABLE, DELIVERY | 成品、交付 |
 | ARCHIVE, FLUSH | 存档、刷档 |
 | READ BACK | 读档 |
 | PACK UP | 收好 |

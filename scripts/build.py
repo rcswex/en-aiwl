@@ -51,8 +51,8 @@ def main():
     words = [r[0] for r in basic] + [w for r in module for w in r[1].split(', ')]
     count = len(words) - len(basic)
     print(f'{len(basic)} basic commands, {count} module commands')
-    if (len(basic), count) != (80, 55):
-        bad.append('expected 80 and 55')
+    if (len(basic), count) != (80, 58):
+        bad.append('expected 80 and 58')
     if len(set(words)) != len(words):
         bad.append('a command appears twice')
     compact = read('prompts/compact.md')
