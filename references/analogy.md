@@ -145,7 +145,7 @@ $result | Select-Object Summary
 | OVER | `PASS TURN TO ai` | `return # your turn` |
 | AWAITING | `PASS TURN TO ai EXPECT 'NOTED.' THEN DELIVER` | `'NOTED.'; $job \| Wait-Job \| Receive-Job` |
 
-## 4. The 58 module commands
+## 4. The 60 module commands
 
 | Command | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -191,6 +191,7 @@ $result | Select-Object Summary
 | STACK BOTTOM | `SELECT * FROM stack ORDER BY ord DESC LIMIT 1` | `$stack[-1]` |
 | CHECK STACK | `REPORT sealed, unsealed, pending, missed FROM stack` | `$stack \| Group-Object State -NoElement` |
 | FISH | `SELECT * FROM chat EXCEPT stack BY MEANING` | `$said \| Where-Object { $_ -notin $stack.Item }` |
+| SPOT CHECK | `SELECT flaw, fix FROM doc LIMIT 5 THEN ASK user -- mend after PASSED` | `$doc \| Get-Random -Count 5 \| Find-Flaw # mend after PASSED` |
 | BIG STACK | `WHEN COUNT(stack) = 100 OPEN NEW stack` | `if ($stack.Count -ge 100) { New-Stack }` |
 | GIANT STACK | `WHEN COUNT(stack) = 1000 OPEN NEW giant_stack` | `$giant = 1..10 \| ForEach-Object { New-Stack }` |
 | OVERFLOW | `WHEN stack > capacity SAY 'OVERFLOW'` | `if ($size -gt $limit) { throw 'OVERFLOW' }` |
@@ -198,6 +199,7 @@ $result | Select-Object Summary
 | MAIN TRACK | `SELECT * FROM TRACK 1` | `git switch main` |
 | SIDE TRACK | `SELECT * FROM TRACK 2` | `git switch side` |
 | MERGE TRACK | `MERGE TRACK 2 INTO TRACK 1 ON CONFLICT ASK user` | `$side.Count; git merge side # on conflict, the user chooses` |
+| WORD BACK | `SAY message THEN PAUSE UNTIL reply = 'back'` | `$message \| Set-Clipboard; $reply = Read-Host 'their words'` |
 | TOOLS | `SELECT name, state FROM tools` | `Get-Tool \| Select-Object Name, State` |
 | PLUG IN | `GRANT USE ON calendar TO stack 1` | `$stack[1].Tools += 'calendar'` |
 | READ ONLY | `GRANT SELECT ON calendar TO stack 1` | `$cal = [IO.File]::OpenRead('calendar.ics')` |
